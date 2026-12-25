@@ -1,0 +1,69 @@
+﻿# 机器人信息
+Information:
+  hardwareversion: '1.0'
+  softwareversion: '1.0.0'
+
+  # RCS
+RcstcpServer:
+  host: 192.168.50.150
+  #host: 127.0.0.1
+  port: 5007
+  heartbeat: 3
+
+
+# 上位机
+tcpServer:
+  #host: 192.168.3.255
+  host: 127.0.0.1
+  port: 3001
+  heartbeat: 3
+
+# 机械手
+SCARAServer:
+  #host: 127.0.0.1
+  #匠心
+  host: 192.168.4.4
+  #host: 192.168.1.146
+  port: 9760
+  speed: 800 #800
+  SLOW_SPEED: 600   # 600搬运纸箱/纱锭的慢速
+
+  # speed: 500 #700
+  # SLOW_SPEED: 200   # 搬运纸箱/纱锭的慢速
+
+DEBUG: 1
+CHECK_LIMIT: 1   # 1=检查限位, 0=跳过限位检查
+CUT_ORDER: "left_first"   # 切缝顺序: "right_first"=先右后左, "left_first"=先左后右
+SPINDLE_IDENT_SOURCE: "simulate"   # 全局纱锭识别来源: "visual"=调用视觉识别, "simulate"=不调视觉, 按纱锭外径生成模拟坐标
+PALLET_ANGLE_OFFSET: 2    # 托盘识别姿态与左右放置姿态的统一附加角度(°); 左/右侧仍严格保持180°关系, 0=不加
+
+# CS1 切缝重复性测试(任务名CS1)
+CS1_TEST_GROUP: 800        # 测试组数(每组固定10次), 总测试次数 = 组数 * 10; 其中第1次识别点不扰动, 作为比较基准
+CS1_PERTURB_MM: 10       # 左右切缝识别点 x/y/z 随机波动幅度(±mm)
+CS1_TRIM_COUNT: 5        # 计算平均偏差时, 每轴去掉最大/最小各N个点(去极值, 45点时取中间35点平均)
+CS1_TOL_X: 20            # 切中缝轨迹与基准比较容差(去极值后平均偏差): x(mm)
+CS1_TOL_Y: 4             # y(mm)
+CS1_TOL_Z: 4             # z(mm)
+
+# CS2/CS3 翻页识别重复性测试(任务名CS2/CS3)
+CS23_TEST_GROUP: 800       # 测试组数(每组固定10次), 总测试次数 = 组数 * 10; 第1次识别位不扰动, 之后每次±CS23_PERTURB_MM
+CS23_PERTURB_MM: 20      # 翻页识别点 x/y/z 随机波动幅度(±mm)
+
+# CS4 单个纱锭抓取值重复性测试(任务名CS4)
+CS4_TEST_GROUP: 800        # 遍历组数(每组10次遍历, 1次遍历=纸箱内所有纱锭), 总遍历次数 = 组数 * 10
+CS4_PERTURB_XY: 10       # 单个纱锭识别位 x/y 随机波动幅度(±mm)
+CS4_PERTURB_Z: 0         # 单个纱锭识别位 z 随机波动幅度(±mm); 0=识别位高度不浮动
+CS4_TOL_MM: 10           # 同一纱锭抓取值 x/y/z 允许偏差(mm), 超过即该锭该次记为错误
+
+# CS5/CS6 识别重复性测试(任务名CS5=看纸箱, CS6=看纱锭放置位)
+CS56_TEST_GROUP: 800       # 测试组数(每组固定10次), 总测试次数 = 组数 * 10; 第1次识别点不扰动, 之后每次±CS56_PERTURB_MM
+CS56_PERTURB_MM: 20      # CS5纸箱识别位 / CS6托盘识别位 x/y/z 随机波动幅度(±mm)
+CS56_TOL_MM: 20          # CS5纸箱角点(vector40..43)与长宽容差 / CS6放置位坐标容差(mm)
+# CS5_CARTON_LIST: "0,2;1,2;0,1;1,1;0,0;1,0"   # CS5测试的"左右,层"位置列表(分号分隔): 0=左侧箱 1=右侧箱, 层2=第三层 1=第二层 0=第一层; 每个位置各跑 CS56_TEST_GROUP×10 次后自动切下一个
+CS5_CARTON_LIST: "0,2;1,2"   # 仅第三层: 左侧(0,2) -> 右侧(1,2); 层2=第三层
+
+
+
+
+
+

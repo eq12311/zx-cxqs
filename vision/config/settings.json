@@ -1,0 +1,44 @@
+{
+  "tcp": {
+    "host": "127.0.0.1",
+    "port": 3001,
+    "reconnect_interval_seconds": 3.0,
+    "heartbeat_interval_seconds": 5.0
+  },
+  "cameras": [
+    {
+      "dev": "DC1",
+      "serial": "241122070076",
+      "require_serial_match": true,
+      "color_width": 1280,
+      "color_height": 720,
+      "fps": 15
+    }
+  ],
+  "recognition": {
+    "timeout_seconds": 5.0,
+    "max_frames": 30,
+    "stable_coordinate_tolerance_mm": 30.0
+  },
+  "storage": {
+    "root": "data",
+    "save_result_image": true,
+    "save_raw_color": true,
+    "save_raw_depth": true,
+    "retention_days": 5
+  },
+  "debug": {
+    "sync_test_recognition": true,
+    "show_process_image": true,
+    "show_result_xyz_on_image": true,
+    "force_missing_global_spindle_index": 0,
+    "sample_intrinsics": {
+      "width": 1280,
+      "height": 720,
+      "fx": 914.903,
+      "fy": 914.828,
+      "ppx": 643.427,
+      "ppy": 368.882
+    }
+  }
+}

@@ -1,0 +1,22 @@
+1.roslaunch joy ps4joy.launch  
+2.rostopic echo /joy#订阅遥控器
+3.cd ~/catkin_ws/src/laneline/scripts/#进入代码文件夹
+4.python remoteControlAmr.py #启动python程序
+jyagv@jyagv-ZX1:~/catkin_ws$ catkin_make #编译工程
+rostopic echo /a_info
+
+lambda: print("Closing the node...")
+chmod +x /home/jyagv/jyznrobot_ws/src/amr_robot/src/moni407.py
+jyagv@jyagv-ZX1:~/jyznrobot_ws/src/amr_robot/src$ chmod +x moni407.py 
+
+catkin_make install
+source devel/setup.bash
+rosrun amr_control moni2331.py
+
+jyagv@jyagv-ZX1:~/jyznrobot_ws/src/amr_robot/src$ sudo chmod 777 * -R
+jyagv@jyagv-ZX1:~/jyznrobot_ws/src/amr_robot/src$ ls -l
+
+jyagv@jyagv-ZX1:~/jyznrobot_ws/src/amr_robot/src$ pwd
+/home/jyagv/jyznrobot_ws/src/amr_robot/src
+
+

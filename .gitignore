@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+# IDE / Visual Studio
+.vs/
+*.vsidx
+*.sqlite
+*.user
+*.suo
+*.lnk
+# Runtime logs / captured data
+logs/
+rcsLogs/
+*.log
+# Vision runtime captures & exported result images (large, machine-generated)
+vision/data/
+# Archives / backups
+*.rar
+*.zip
+*.7z

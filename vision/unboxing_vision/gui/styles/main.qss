@@ -1,0 +1,429 @@
+QMainWindow {
+    background: #17191d;
+}
+
+QWidget {
+    color: #dde3ea;
+    font-family: "Fira Sans", "Microsoft YaHei UI", "Segoe UI";
+}
+
+QFrame#HeaderCard,
+QWidget#HeaderCard,
+QFrame#ControlCard,
+QWidget#ControlCard,
+QFrame#StatusCard,
+QWidget#StatusCard,
+QFrame#ResultCard,
+QWidget#ResultCard,
+QFrame#RgbCard,
+QWidget#RgbCard,
+QFrame#DepthCard,
+QWidget#DepthCard,
+QFrame#LogCard,
+QWidget#LogCard,
+QFrame#SettingsCard,
+QWidget#SettingsCard {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(31, 34, 39, 0.985),
+        stop: 0.5 rgba(29, 32, 37, 0.985),
+        stop: 1 rgba(26, 29, 34, 0.985));
+    border: 1px solid #2b3139;
+    border-radius: 14px;
+}
+
+QFrame#HeaderCard,
+QWidget#HeaderCard {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 rgba(30, 33, 38, 0.985),
+        stop: 0.65 rgba(29, 32, 37, 0.985),
+        stop: 1 rgba(27, 30, 34, 0.985));
+    border: 1px solid #313843;
+}
+
+QLabel#PageTitle {
+    font-size: 19px;
+    font-weight: 800;
+    color: #f5f7fa;
+}
+
+QLabel#PageSubtitle {
+    font-size: 11px;
+    color: #a1acb8;
+    font-family: "Fira Code", "Cascadia Mono", Consolas, "Microsoft YaHei UI";
+}
+
+QLabel#PanelTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f3f6f8;
+}
+
+QLabel#PanelHint,
+QLabel#ConsoleBadge {
+    font-size: 11px;
+    color: #909aa6;
+}
+
+QLabel#ConsoleBadge {
+    color: #b4bec9;
+    font-family: "Fira Code", "Cascadia Mono", Consolas, "Microsoft YaHei UI";
+}
+
+QLabel#StatusBadgeInfo,
+QLabel#StatusBadgeSuccess {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#StatusBadgeInfo {
+    background: rgba(141, 153, 166, 0.09);
+    color: #e4ebf2;
+    border: 1px solid rgba(141, 153, 166, 0.18);
+}
+
+QLabel#StatusBadgeSuccess {
+    background: rgba(126, 154, 138, 0.10);
+    color: #ebf4ef;
+    border: 1px solid rgba(126, 154, 138, 0.18);
+}
+
+QWidget#SourceModeBar {
+    background: #1b1e23;
+    border: 1px solid #2a3038;
+    border-radius: 10px;
+}
+
+QWidget#StatusMetricRow {
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid #262c34;
+    border-radius: 10px;
+}
+
+QWidget#StatusMetricsGrid {
+    background: transparent;
+}
+
+QLabel#StatusMetricTitle {
+    font-size: 10px;
+    color: #919ba6;
+    font-family: "Fira Code", "Cascadia Mono", Consolas, "Microsoft YaHei UI";
+}
+
+QLabel#StatusMetricValue {
+    font-size: 13px;
+    font-weight: 650;
+    color: #f1f5f8;
+}
+
+QLabel#StatusMetricValueMono {
+    font-size: 13px;
+    font-weight: 650;
+    color: #e7edf2;
+    font-family: "Fira Code", "Cascadia Mono", Consolas, "Microsoft YaHei UI";
+}
+
+QTabWidget::pane {
+    border: 1px solid #262d35;
+    background: #171a1e;
+    border-radius: 12px;
+    margin-top: 6px;
+}
+
+QTabBar::tab {
+    padding: 9px 16px;
+    margin-right: 6px;
+    border-radius: 9px;
+    border: 1px solid #2a313b;
+    background: #20242b;
+    color: #a1acb8;
+    font-weight: 600;
+}
+
+QTabBar::tab:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #303740,
+        stop: 1 #393f48);
+    border: 1px solid #59626d;
+    color: #f7fafc;
+}
+
+QTabBar::tab:hover:!selected {
+    background: #252a31;
+    color: #e3e9ef;
+}
+
+QTabWidget#ResultGroupTabs::pane {
+    border: none;
+    background: transparent;
+    margin-top: 2px;
+}
+
+QTabWidget#ResultGroupTabs QTabBar::tab {
+    padding: 5px 12px;
+    margin-right: 6px;
+    border-radius: 9px;
+    border: 1px solid #2a3138;
+    background: #20242a;
+    color: #a0aab5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QTabWidget#ResultGroupTabs QTabBar::tab:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #31363d,
+        stop: 1 #3a4047);
+    border: 1px solid #5f6872;
+    color: #f6f9fb;
+}
+
+QTabWidget#ResultGroupTabs QTabBar::tab:hover:!selected {
+    background: #262b31;
+    color: #e5ebf0;
+}
+
+QTabWidget#ResultTabs::pane {
+    border-radius: 12px;
+    margin-top: 4px;
+    background: #15181d;
+}
+
+QTabWidget#ResultTabs QTabBar::tab,
+QTabWidget[class="ResultTaskTabs"] QTabBar::tab {
+    padding: 6px 12px;
+    margin-right: 4px;
+    border-radius: 8px;
+    font-size: 12px;
+    background: #1d2229;
+    border: 1px solid #2a3037;
+}
+
+QTabWidget#ResultTabs QTabBar::tab:selected,
+QTabWidget[class="ResultTaskTabs"] QTabBar::tab:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 #313940,
+        stop: 1 #3a434b);
+    border: 1px solid #66717d;
+    color: #f7fafc;
+}
+
+QTabWidget#ResultTabs QTabBar::tab:hover:!selected,
+QTabWidget[class="ResultTaskTabs"] QTabBar::tab:hover:!selected {
+    background: #252a31;
+    color: #e6edf3;
+}
+
+QTabWidget#ResultTabs QToolButton,
+QTabWidget[class="ResultTaskTabs"] QToolButton {
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid #292f36;
+    background: #1f2329;
+    color: #dce5ed;
+}
+
+QTabWidget#ResultTabs QToolButton:hover,
+QTabWidget[class="ResultTaskTabs"] QToolButton:hover {
+    border-color: #59626d;
+    background: #282d33;
+}
+
+QLabel#ImageView {
+    border: 1px solid #303944;
+    border-radius: 12px;
+    background: #08090c;
+    color: #edf5ff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QTextEdit,
+TextEdit {
+    border: 1px solid #303742;
+    border-radius: 10px;
+    background: #21252c;
+    color: #dde6ee;
+    font-family: "Fira Sans", "Microsoft YaHei UI", "Segoe UI";
+    font-size: 13px;
+    padding: 6px;
+}
+
+QTextEdit#ConsoleLogView,
+TextEdit#ConsoleLogView {
+    border: 1px solid #343b45;
+    border-radius: 8px;
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #22262d,
+        stop: 1 #1d2127);
+    color: #d7e0e8;
+    font-family: "Fira Code", "Cascadia Mono", Consolas, "Microsoft YaHei UI";
+    font-size: 12px;
+    padding: 10px 12px;
+    selection-background-color: #4e5b67;
+}
+
+QTextEdit#ConsoleLogView:focus,
+TextEdit#ConsoleLogView:focus {
+    border: 1px solid #687784;
+}
+
+QPushButton,
+PushButton,
+PrimaryPushButton {
+    min-height: 34px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+QPushButton,
+PushButton {
+    background: #242931;
+    border: 1px solid #343b45;
+    color: #ecf2f7;
+}
+
+QPushButton:hover,
+PushButton:hover {
+    background: #2a3038;
+    border: 1px solid #515b67;
+}
+
+QPushButton:pressed,
+PushButton:pressed {
+    background: #20242a;
+}
+
+PrimaryPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #6e7b86,
+        stop: 1 #5d6872);
+    border: 1px solid #8e9aa5;
+    color: #f7fafc;
+}
+
+PrimaryPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #798792,
+        stop: 1 #66737d);
+    border: 1px solid #a0aab3;
+}
+
+PrimaryPushButton:pressed {
+    background: #58636d;
+}
+
+PrimaryPushButton#TestToggleButton[running="true"] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #ff9c57,
+        stop: 0.55 #f17334,
+        stop: 1 #d24c1f);
+    border: 2px solid #ffd089;
+    color: #fffdf9;
+    font-weight: 800;
+}
+
+PrimaryPushButton#TestToggleButton[running="true"]:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #ffab68,
+        stop: 0.55 #fa7e3c,
+        stop: 1 #de5524);
+    border: 2px solid #ffe0aa;
+}
+
+PrimaryPushButton#TestToggleButton[running="true"]:pressed {
+    background: #bf451d;
+    border: 2px solid #ffc777;
+}
+
+QComboBox,
+ComboBox,
+QLineEdit,
+LineEdit,
+QSpinBox,
+SpinBox {
+    min-height: 32px;
+    border: 1px solid #343b45;
+    border-radius: 10px;
+    background: #242930;
+    color: #f5f8fa;
+    padding: 4px 10px;
+    selection-background-color: #596773;
+}
+
+QComboBox#CompactControlCombo,
+ComboBox#CompactControlCombo {
+    min-height: 30px;
+    font-size: 12px;
+    padding: 3px 9px;
+}
+
+QComboBox#CompactControlCombo QAbstractItemView,
+ComboBox#CompactControlCombo QAbstractItemView {
+    font-size: 12px;
+    outline: 0;
+}
+
+QComboBox:hover,
+ComboBox:hover,
+QLineEdit:hover,
+LineEdit:hover,
+QSpinBox:hover,
+SpinBox:hover {
+    border-color: #59626d;
+}
+
+QComboBox:focus,
+ComboBox:focus,
+QLineEdit:focus,
+LineEdit:focus,
+QSpinBox:focus,
+SpinBox:focus {
+    border: 1px solid #778591;
+}
+
+QRadioButton,
+RadioButton,
+QCheckBox,
+CheckBox {
+    spacing: 8px;
+    color: #dce6f5;
+}
+
+QRadioButton::indicator,
+RadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    border: 1px solid #68727d;
+    background: #20242a;
+}
+
+QRadioButton::indicator:checked,
+RadioButton::indicator:checked {
+    border: 1px solid #9daab5;
+    background: #798894;
+}
+
+QCheckBox::indicator,
+CheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid #68727d;
+    background: #20242a;
+}
+
+QCheckBox::indicator:checked,
+CheckBox::indicator:checked {
+    border: 1px solid #9daab5;
+    background: #798894;
+}
+
+QLabel {
+    color: #dde3ea;
+}

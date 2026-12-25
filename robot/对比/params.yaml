@@ -1,0 +1,42 @@
+﻿# 机器人信息
+Information:
+  hardwareversion: '1.0'
+  softwareversion: '1.0.0'
+
+  # RCS
+RcstcpServer:
+  host: 192.168.50.150
+  # host: 127.0.0.1
+  #host: 192.168.4.4
+  #port: 9760
+  port: 5003
+  heartbeat: 3
+
+
+# 上位机
+tcpServer:
+  #host: 192.168.3.255
+  host: 127.0.0.1
+  port: 3001
+  heartbeat: 3
+
+# 机械手
+SCARAServer:
+  #host: 127.0.0.1
+  #host: 192.168.40.30
+  host: 192.168.13.30
+  port: 10003
+  speed: 100
+
+DEBUG: 1
+
+Palletiz:
+  RealSenseX: [0,-48,99,209]
+  RealSenseY: [0,-53,-80,20]
+  Dx: [0,-145,80,140]
+  Dy: [0,-95,-100,50]
+  dx: [-11,-19,-20,2,0]
+
+
+
+
