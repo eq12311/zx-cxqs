@@ -265,6 +265,8 @@ class CameraRecognitionEndpoint:
                 diameter=int(task.get("task", {}).get("diameter", 200)),
                 spindle_height=int(task.get("task", {}).get("spindleHeight", 400)),
                 placement_lr=int(task.get("task", {}).get("placementLR", 1)),
+                region_width_mm=int(task.get("task", {}).get("regionWidth", 0)),
+                region_height_mm=int(task.get("task", {}).get("regionHeight", 0)),
                 stable_tolerance_mm=self._recognition_settings.stable_coordinate_tolerance_mm,
             ),
         )

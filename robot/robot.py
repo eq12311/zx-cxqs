@@ -1362,6 +1362,9 @@ def GetParameter(carton_numder):
     # 托盘去除放置位: 按"每侧倒数序号"定位(1=该侧最后一个放置位), 左右分开配置; 空列表=不去除
     put_remove_index_left = []   # 左侧列需要去除的倒数序号, 如[5]=左侧倒数第5个
     put_remove_index_right = []  # 右侧列需要去除的倒数序号, 如[1]=右侧倒数第1个
+    placement_width_mm = 0        # 放置位检测半区宽度(mm)，>0 时覆盖视觉默认1050
+    placement_left_height_mm = 0  # 左半区放置位检测高度(mm)，>0 时覆盖视觉默认800
+    placement_right_height_mm = 0 # 右半区放置位检测高度(mm)，>0 时覆盖视觉默认700
     box_len = 0   # 规格纸箱长(mm, 取自 box_type.yaml 每行前2个参数)，0=不做尺寸校验
     box_wid = 0   # 规格纸箱宽(mm)，0=不做尺寸校验
     if carton_numder == 1:                #百宏 83/72
@@ -1529,8 +1532,12 @@ def GetParameter(carton_numder):
         Longsidecoe = 0.22
         surface_gap = 6   # 纱锭与纸皮表面间距6mm → vector12 x = 260-6 = 254
         order = np.array([0,2,1,3,4,5])
-        put_remove_index_left = [5]           # 去除左侧倒数第5个放置位
-        put_remove_index_right = [1]          # 去除右侧倒数第1个放置位(该物料一托盘放28锭=30-2)
+        # 一托盘放36个DF43503Z: 每半区6列×3行=18个, 左右共36个; 不去除放置位
+        put_remove_index_left = []
+        put_remove_index_right = []
+        placement_width_mm = 1260             # 6列×(180+30)=1260mm
+        placement_left_height_mm = 630        # 3行×(180+30)=630mm
+        placement_right_height_mm = 630       # 3行×(180+30)=630mm
         box_len = 560                         # 规格纸箱长: box_type.yaml 鑫森38 44dtex/36f DF43503Z [560,385,305,6]
         box_wid = 385                         # 规格纸箱宽
         
@@ -1539,7 +1546,7 @@ def GetParameter(carton_numder):
         spindle_id = 65
         Hight = 316
 
-    return spindle_id,spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,count,surface_gap,put_remove_index_left,put_remove_index_right,box_len,box_wid
+    return spindle_id,spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,count,surface_gap,put_remove_index_left,put_remove_index_right,placement_width_mm,placement_left_height_mm,placement_right_height_mm,box_len,box_wid
 
 """
 vector0 识别姿态
@@ -2575,8 +2582,11 @@ def SCARAMain():
                 #config.vectorA = config.vectorA*(-982)/config.POS_barcode['z']
                 pos_mren = []
                 cartonCount = 0
-                config.spindle_id,config.spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,real_spindle_count,surface_gap,put_remove_index_left,put_remove_index_right,box_len,box_wid = GetParameter(config.carton_numder)
+                config.spindle_id,config.spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,real_spindle_count,surface_gap,put_remove_index_left,put_remove_index_right,placement_width_mm,placement_left_height_mm,placement_right_height_mm,box_len,box_wid = GetParameter(config.carton_numder)
                 config.surface_gap = surface_gap  # 纱锭与纸皮表面间距(mm)，供纱锭夹取偏移 vector12 使用
+                config.placement_width_mm = placement_width_mm
+                config.placement_left_height_mm = placement_left_height_mm
+                config.placement_right_height_mm = placement_right_height_mm
                 config.circles_identify_count = 0  # 重置识别次数
                 config.spindlesCnt = real_spindle_count  # 设置期望纱锭数量
                 sdgs = 0

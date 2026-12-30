@@ -533,6 +533,9 @@ class ManagementConnect(threading.Thread):
         diameter = int(getattr(config, 'spindle_od', 200))
         spindle_height = int(getattr(config, 'spindleHeight', 400))
         placement_lr = int(link.get('placementLR', 0))
+        placement_width_mm = int(getattr(config, 'placement_width_mm', 0))
+        placement_height_mm = int(getattr(config, 'placement_left_height_mm', 0) if placement_lr == 1
+                                 else getattr(config, 'placement_right_height_mm', 0))
         task_num = self._get_task_num(task_type)
         msg = {
             "eid": "VISUAL",
@@ -542,7 +545,9 @@ class ManagementConnect(threading.Thread):
             "task": {
                 "diameter": diameter,
                 "spindleHeight": spindle_height,
-                "placementLR": placement_lr
+                "placementLR": placement_lr,
+                "regionWidth": placement_width_mm,
+                "regionHeight": placement_height_mm,
             },
             "sendTime": self._get_send_time()
         }

@@ -92,6 +92,8 @@ class LayoutRecognizer:
         diameter: int,
         spindle_height: int,
         placement_lr: int = PLACEMENT_DEFAULT_LR,
+        region_width_mm: int = 0,
+        region_height_mm: int = 0,
         stable_tolerance_mm: float = 20.0,
     ) -> RecognitionResult:
         """识别可用放置位。"""
@@ -106,6 +108,8 @@ class LayoutRecognizer:
                 diameter=diameter,
                 spindle_height=spindle_height,
                 placement_lr=placement_lr,
+                region_width_mm=region_width_mm,
+                region_height_mm=region_height_mm,
             ),
             fail_message="未检测到可用放置位",
         )
@@ -443,10 +447,14 @@ class LayoutRecognizer:
         diameter: int,
         spindle_height: int,
         placement_lr: int,
+        region_width_mm: int = 0,
+        region_height_mm: int = 0,
     ) -> tuple[dict[str, object], np.ndarray] | None:
         """用投影网格和局部深度统计识别空位。"""
         center_x_mm = _resolve_placement_center_x_mm(placement_lr)
-        width_mm, height_mm = _resolve_placement_region_size_mm(placement_lr)
+        width_mm, height_mm = _resolve_placement_region_size_mm(
+            placement_lr, region_width_mm=region_width_mm, region_height_mm=region_height_mm
+        )
         grid = self.build_location_grid(
             intrinsics=frame.intrinsics,
             diameter=diameter,
@@ -639,8 +647,14 @@ def _resolve_placement_center_x_mm(placement_lr: int) -> int:
     return PLACEMENT_HALF_RIGHT_CENTER_X_MM
 
 
-def _resolve_placement_region_size_mm(placement_lr: int) -> tuple[int, int]:
-    """根据左右半区参数返回放置位检测区域长宽。"""
+def _resolve_placement_region_size_mm(
+    placement_lr: int,
+    region_width_mm: int = 0,
+    region_height_mm: int = 0,
+) -> tuple[int, int]:
+    """根据左右半区参数返回放置位检测区域长宽；任务显式传值优先。"""
+    if int(region_width_mm) > 0 and int(region_height_mm) > 0:
+        return int(region_width_mm), int(region_height_mm)
     if int(placement_lr) == 0:
         return PLACEMENT_WIDTH_MM, PLACEMENT_LEFT_HEIGHT_MM
     return PLACEMENT_WIDTH_MM, PLACEMENT_RIGHT_HEIGHT_MM
