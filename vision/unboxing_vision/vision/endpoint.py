@@ -267,9 +267,6 @@ class CameraRecognitionEndpoint:
                 placement_lr=int(task.get("task", {}).get("placementLR", 1)),
                 region_width_mm=int(task.get("task", {}).get("regionWidth", 0)),
                 region_height_mm=int(task.get("task", {}).get("regionHeight", 0)),
-                add_d_mm=int(task.get("task", {}).get("addD", 0)),
-                center_x_mm=int(task.get("task", {}).get("centerX", 0)),
-                center_y_mm=int(task.get("task", {}).get("centerY", 0)),
                 stable_tolerance_mm=self._recognition_settings.stable_coordinate_tolerance_mm,
             ),
         )

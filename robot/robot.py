@@ -1365,11 +1365,6 @@ def GetParameter(carton_numder):
     placement_width_mm = 0        # 放置位检测半区宽度(mm)，>0 时覆盖视觉默认1050
     placement_left_height_mm = 0  # 左半区放置位检测高度(mm)，>0 时覆盖视觉默认800
     placement_right_height_mm = 0 # 右半区放置位检测高度(mm)，>0 时覆盖视觉默认700
-    placement_add_d_mm = 0        # 放置位网格余量(mm)，>0 时覆盖视觉默认 PLACEMENT_ADD_D_MM=30
-    placement_center_x_mm = 0     # 放置位检测中心X(mm)，配合 full_pallet_region 使用
-    placement_center_y_mm = 0     # 放置位检测中心Y(mm)，配合 full_pallet_region 使用
-    full_pallet_region = 0        # 1=按整托盘单次识别所有放置位(不做左右半区两次识别)
-    full_pallet_remove = []       # 整托盘模式下要去除的1-based序号(40格中去掉4格 -> 36格)
     box_len = 0   # 规格纸箱长(mm, 取自 box_type.yaml 每行前2个参数)，0=不做尺寸校验
     box_wid = 0   # 规格纸箱宽(mm)，0=不做尺寸校验
     if carton_numder == 1:                #百宏 83/72
@@ -1537,19 +1532,12 @@ def GetParameter(carton_numder):
         Longsidecoe = 0.22
         surface_gap = 6   # 纱锭与纸皮表面间距6mm → vector12 x = 260-6 = 254
         order = np.array([0,2,1,3,4,5])
-        # 一托盘放36个DF43503Z(托盘1610×1100mm):
-        # 单独识别整托盘: 8列×5行=40格(间距180+15=195mm), 去除4个边缘格 -> 36个
+        # 一托盘放36个DF43503Z: 每半区6列×3行=18个, 左右共36个; 不去除放置位
         put_remove_index_left = []
         put_remove_index_right = []
-        placement_width_mm = 1610
-        placement_left_height_mm = 1100
-        placement_right_height_mm = 1100
-        placement_add_d_mm = 15              # spacing=195mm, 外廓1545×960mm
-        placement_center_x_mm = 0
-        placement_center_y_mm = 0
-        full_pallet_region = 1
-        # 8列×5行=40格; 去掉第1/8/33/40号四个角落格 -> 36格
-        full_pallet_remove = [1, 8, 33, 40]
+        placement_width_mm = 1260             # 6列×(180+30)=1260mm
+        placement_left_height_mm = 630        # 3行×(180+30)=630mm
+        placement_right_height_mm = 630       # 3行×(180+30)=630mm
         box_len = 560                         # 规格纸箱长: box_type.yaml 鑫森38 44dtex/36f DF43503Z [560,385,305,6]
         box_wid = 385                         # 规格纸箱宽
         
@@ -1558,7 +1546,7 @@ def GetParameter(carton_numder):
         spindle_id = 65
         Hight = 316
 
-    return spindle_id,spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,count,surface_gap,put_remove_index_left,put_remove_index_right,placement_width_mm,placement_left_height_mm,placement_right_height_mm,placement_add_d_mm,placement_center_x_mm,placement_center_y_mm,full_pallet_region,full_pallet_remove,box_len,box_wid
+    return spindle_id,spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,count,surface_gap,put_remove_index_left,put_remove_index_right,placement_width_mm,placement_left_height_mm,placement_right_height_mm,box_len,box_wid
 
 """
 vector0 识别姿态
@@ -2594,14 +2582,11 @@ def SCARAMain():
                 #config.vectorA = config.vectorA*(-982)/config.POS_barcode['z']
                 pos_mren = []
                 cartonCount = 0
-                config.spindle_id,config.spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,real_spindle_count,surface_gap,put_remove_index_left,put_remove_index_right,placement_width_mm,placement_left_height_mm,placement_right_height_mm,placement_add_d_mm,placement_center_x_mm,placement_center_y_mm,config.full_pallet_region,config.full_pallet_remove,box_len,box_wid = GetParameter(config.carton_numder)
+                config.spindle_id,config.spindle_od,Hight,Longsidecoe,Shortsidecoe,order,rule,real_spindle_count,surface_gap,put_remove_index_left,put_remove_index_right,placement_width_mm,placement_left_height_mm,placement_right_height_mm,box_len,box_wid = GetParameter(config.carton_numder)
                 config.surface_gap = surface_gap  # 纱锭与纸皮表面间距(mm)，供纱锭夹取偏移 vector12 使用
                 config.placement_width_mm = placement_width_mm
                 config.placement_left_height_mm = placement_left_height_mm
                 config.placement_right_height_mm = placement_right_height_mm
-                config.placement_add_d_mm = placement_add_d_mm
-                config.placement_center_x_mm = placement_center_x_mm
-                config.placement_center_y_mm = placement_center_y_mm
                 config.circles_identify_count = 0  # 重置识别次数
                 config.spindlesCnt = real_spindle_count  # 设置期望纱锭数量
                 sdgs = 0
@@ -4175,7 +4160,7 @@ def SCARAMain():
                 config.jiehao = True
                 # input(111111)
                 # config.action = 162
-                config.action = 164
+                config.action = 163
 
         if config.action == 162:#左侧到右侧过渡位姿（避免180°跳变限位）
             if getStep() == False:
@@ -4231,13 +4216,8 @@ def SCARAMain():
 
         if config.action == 164:#右侧结果+合并放置位置
             if getStep() == False:
-                if getattr(config, 'full_pallet_region', 0):
-                    # 整托盘单次识别: 本次识别结果直接作为全部左右合并结果，不再做右侧二次识别
-                    config.left_positions = config.temp_putPos[:]
-                    config.right_positions = []
-                else:
-                    config.right_positions = config.temp_putPos[:]
-                    config.log.logger.info(f"右侧放置位结果: {config.right_positions}")
+                config.right_positions = config.temp_putPos[:]
+                config.log.logger.info(f"右侧放置位结果: {config.right_positions}")
                 
                 pos_mren.clear()
                 
@@ -4260,23 +4240,18 @@ def SCARAMain():
                     config.log.logger.info(f"左侧放置位{i+1}: 视觉坐标={pos}, 世界坐标={world_pos}")
                 
                 # 右侧放置位置转换为世界坐标
-                if not getattr(config, 'full_pallet_region', 0):
-                    for i, pos in enumerate(config.right_positions):
-                        vision_pos = np.array([pos[0], pos[1], pos[2]])
-                        world_pos = GetRealPoint(config.cam_pos_right, vision_pos, config.cam_euler_right, vector1, use_w_calib=False)  # 放置位识别w任意(pallet.w+{0,180}), 不走w分档
-                        # world_pos[2] = config.pallet_recog_cam_height
-                        
-                        pos_mren.append(world_pos)
-                        config.log.logger.info(f"右侧放置位{i+1}: 视觉坐标={pos}, 世界坐标={world_pos}")
+                for i, pos in enumerate(config.right_positions):
+                    vision_pos = np.array([pos[0], pos[1], pos[2]])
+                    world_pos = GetRealPoint(config.cam_pos_right, vision_pos, config.cam_euler_right, vector1, use_w_calib=False)  # 放置位识别w任意(pallet.w+{0,180}), 不走w分档
+                    # world_pos[2] = config.pallet_recog_cam_height
+                    
+                    pos_mren.append(world_pos)
+                    config.log.logger.info(f"右侧放置位{i+1}: 视觉坐标={pos}, 世界坐标={world_pos}")
                 
                 config.log.logger.info(f"视觉放置位置总数: {len(pos_mren)}, 坐标: {pos_mren}")
                 # 托盘去除指定放置位(如DF43503Z只放28锭): 按"每侧倒数序号"定位, 1=该侧最后一个放置位
                 # 依据该侧实际返回数量取倒数, 与列表是否因有纱锭而变短无关; 单条越界仅跳过该条并告警
-                if getattr(config, 'full_pallet_region', 0) and len(config.full_pallet_remove) > 0:
-                    pop_idx = sorted([p - 1 for p in config.full_pallet_remove if 1 <= p <= len(pos_mren)], reverse=True)
-                    removed = [pos_mren.pop(p) for p in pop_idx]
-                    config.log.logger.info(f"整托盘放置位去除: 序号{config.full_pallet_remove}, 实际去除{len(removed)}个, 总剩余{len(pos_mren)}个, 去除坐标={removed}")
-                elif len(put_remove_index_left) > 0 or len(put_remove_index_right) > 0:
+                if len(put_remove_index_left) > 0 or len(put_remove_index_right) > 0:
                     left_len = putPos_count                # 此刻 = 左侧实际位置个数
                     right_len = len(pos_mren) - left_len   # 右侧实际位置个数
                     pop_idx = []
@@ -4297,9 +4272,6 @@ def SCARAMain():
                     putPos_count -= removed_left
                     config.log.logger.info(f"托盘放置位去除(每侧倒数序号): 左{put_remove_index_left}/右{put_remove_index_right}, 左侧{left_len}个右侧{right_len}个, 实际去除{len(removed)}个(左侧{removed_left}个), 左侧剩余{putPos_count}个, 总剩余{len(pos_mren)}个, 去除坐标={removed}")
                 config.fznumber = len(pos_mren)
-                if getattr(config, 'full_pallet_region', 0):
-                    # 整托盘识别时左右姿态判断统一按左半区处理；如后续出现分界姿态，可在此按实际托盘中心拆分
-                    putPos_count = len(pos_mren)
                 # 保存用于测试
                 config.putPos_world = pos_mren[:]
                 config.putPos_index = 0
