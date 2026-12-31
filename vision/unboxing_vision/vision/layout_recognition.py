@@ -94,6 +94,8 @@ class LayoutRecognizer:
         placement_lr: int = PLACEMENT_DEFAULT_LR,
         region_width_mm: int = 0,
         region_height_mm: int = 0,
+        add_d_mm: int = 0,
+        center_x_mm: int | None = None,
         stable_tolerance_mm: float = 20.0,
     ) -> RecognitionResult:
         """识别可用放置位。"""
@@ -110,6 +112,8 @@ class LayoutRecognizer:
                 placement_lr=placement_lr,
                 region_width_mm=region_width_mm,
                 region_height_mm=region_height_mm,
+                add_d_mm=add_d_mm,
+                center_x_mm=center_x_mm,
             ),
             fail_message="未检测到可用放置位",
         )
@@ -449,16 +453,20 @@ class LayoutRecognizer:
         placement_lr: int,
         region_width_mm: int = 0,
         region_height_mm: int = 0,
+        add_d_mm: int = 0,
+        center_x_mm: int | None = None,
     ) -> tuple[dict[str, object], np.ndarray] | None:
         """用投影网格和局部深度统计识别空位。"""
-        center_x_mm = _resolve_placement_center_x_mm(placement_lr)
+        if center_x_mm is None:
+            center_x_mm = _resolve_placement_center_x_mm(placement_lr)
         width_mm, height_mm = _resolve_placement_region_size_mm(
             placement_lr, region_width_mm=region_width_mm, region_height_mm=region_height_mm
         )
+        add_d = int(add_d_mm) if int(add_d_mm) > 0 else PLACEMENT_ADD_D_MM
         grid = self.build_location_grid(
             intrinsics=frame.intrinsics,
             diameter=diameter,
-            add_d=PLACEMENT_ADD_D_MM,
+            add_d=add_d,
             width_mm=width_mm,
             height_mm=height_mm,
             depth_mm=PLACEMENT_DEPTH_MM,

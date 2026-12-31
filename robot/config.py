@@ -162,6 +162,9 @@ def scaraStart():
     global placement_width_mm
     global placement_left_height_mm
     global placement_right_height_mm
+    global placement_add_d_mm
+    global placement_center_x_left_mm
+    global placement_center_x_right_mm
     global pallet_recog_cam_pos
     global pallet_recog_cam_euler
     global cam_pos_left
@@ -216,6 +219,9 @@ def scaraStart():
     placement_width_mm = 0
     placement_left_height_mm = 0
     placement_right_height_mm = 0
+    placement_add_d_mm = 0
+    placement_center_x_left_mm = 0
+    placement_center_x_right_mm = 0
     pallet_recog_cam_pos = np.array([0, 0, 0])
     pallet_recog_cam_euler = {'u': 0, 'v': 0, 'w': 0}
     cam_pos_left = np.array([0, 0, 0])
