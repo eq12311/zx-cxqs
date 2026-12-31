@@ -1543,8 +1543,8 @@ def GetParameter(carton_numder):
         placement_left_height_mm = 1100
         placement_right_height_mm = 1100
         placement_add_d_mm = 10
-        placement_center_x_left_mm = -73      # LR=1视图
-        placement_center_x_right_mm = -24     # LR=0视图(相机旋转180°)
+        placement_center_x_left_mm = -88      # LR=1视图(向托盘内侧收，边缘留余量)
+        placement_center_x_right_mm = -48     # LR=0视图(相机旋转180°，与LR1对称)
         box_len = 560                         # 规格纸箱长: box_type.yaml 鑫森38 44dtex/36f DF43503Z [560,385,305,6]
         box_wid = 385                         # 规格纸箱宽
         
