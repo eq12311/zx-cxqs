@@ -536,9 +536,6 @@ class ManagementConnect(threading.Thread):
         placement_width_mm = int(getattr(config, 'placement_width_mm', 0))
         placement_height_mm = int(getattr(config, 'placement_left_height_mm', 0) if placement_lr == 1
                                  else getattr(config, 'placement_right_height_mm', 0))
-        placement_add_d_mm = int(getattr(config, 'placement_add_d_mm', 0))
-        placement_center_x_mm = int(getattr(config, 'placement_center_x_mm', 0))
-        placement_center_y_mm = int(getattr(config, 'placement_center_y_mm', 0))
         task_num = self._get_task_num(task_type)
         msg = {
             "eid": "VISUAL",
@@ -551,9 +548,6 @@ class ManagementConnect(threading.Thread):
                 "placementLR": placement_lr,
                 "regionWidth": placement_width_mm,
                 "regionHeight": placement_height_mm,
-                "addD": placement_add_d_mm,
-                "centerX": placement_center_x_mm,
-                "centerY": placement_center_y_mm,
             },
             "sendTime": self._get_send_time()
         }
